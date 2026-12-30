@@ -1,4 +1,4 @@
-from sqlalchemy import String ,Text ,Boolean
+from sqlalchemy import String, Text, Boolean, ForeignKey
 from sqlalchemy.orm import DeclarativeBase,Mapped,mapped_column
 
 class Base(DeclarativeBase):
@@ -23,4 +23,9 @@ class Task(Base):
     is_completed: Mapped[bool] = mapped_column(
         Boolean,
         default=False
+    )
+    owner_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True
     )

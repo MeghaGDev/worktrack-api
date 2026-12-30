@@ -2,6 +2,7 @@ import asyncio
 
 from app.database import engine
 from app.models.task import Base,Task
+from app.models.user import Base ,User
 
 
 async def create_tables():

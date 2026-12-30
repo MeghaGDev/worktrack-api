@@ -5,12 +5,13 @@ from sqlalchemy import text
 from app.core.config import settings
 from app.database import get_db
 from app.api.routes.task import router as task_router
-
+from app.api.routes.auth import router as auth_router
 
 app = FastAPI(title=settings.APP_NAME)
 
 
 app.include_router(task_router)
+app.include_router(auth_router)
 
 
 @app.get("/")
